@@ -1,0 +1,78 @@
+.background-color{
+            background-color: #f8f9fa;
+        }
+
+        .icon-box{
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon-box:hover{
+            background-color: #e9ecef;
+        }
+
+        .profile{
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: orange;
+            font-weight: bold;
+   }
+   .category-scroll {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  white-space: nowrap;    /* ← add this */
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.category-wrapper {
+  max-width: 100%;        /* ← add this */
+  overflow: hidden;
+}
+.category-item {
+  display: inline-block;
+  padding: 4px 8px;
+}
+.category-item {
+    position: sticky;
+  display: inline-block;
+  padding: 6px 16px;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  color: #333;
+  transition: 0.2s;
+}
+
+.category-item.active {
+  border-color: #e8446a;   /* pink/red border */
+  color: #e8446a;          /* matching text color */
+  font-weight: bold;
+}
+
+.category-item:hover {
+  color: #e8446a;
+}
+/* The circle hover effect goes on the wrapper, not the icon */
+.icon-box:hover {
+    background-color: #caccce;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.icon-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
