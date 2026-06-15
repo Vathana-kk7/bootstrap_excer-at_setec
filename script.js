@@ -1,5 +1,6 @@
-
+import { products } from "./products.js";
 const scrollContainer = document.querySelector(".category-scroll");
+const productGrid = document.querySelector(".product-grid");
 const btnLeft = document.querySelector(".btn-left");
 const btnRight = document.querySelector(".btn-right");
 const STEP = 160;
@@ -48,39 +49,165 @@ document.querySelectorAll(".category-item").forEach(item => {
 });
 
 
+const showproducts=(proData)=>{
+  let cart="";
+  proData.forEach((value)=>{
+    cart+=`
+        <div class="card" style="width:18rem">
 
+      <img src="${value.image}" class="card-img-top">
 
+      <div class="card-body">
 
+         <p>${value.name}</p>
 
+         <div class="d-flex justify-content-between">
 
+            <div
+             class="icon-box orderBtn"
+             onclick="addtocart(${value.id})">
 
-const products = [
-  { name: "Weekdays DEAL - Monday to Thursday", price: "$0.00", label: "Available Mon–Thu", image: "./image/1.jpg" },
-  { name: "River Lobster Special", price: "$12.99", label: "Chef's Pick", image: "./image/1.jpg" },
-  { name: "Signature Beer Bundle", price: "$5.00", label: "Best Seller", image: "./image/1.jpg" },
-  { name: "Chef's Recommend Combo", price: "$8.50", label: "Limited Daily", image: "./image/1.jpg" },
-];
+             <i class="bi bi-cart-plus-fill"></i>
 
-const productContainer = document.querySelector(".product-grid");
+            </div>
 
-products.forEach(product => {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.style.width = "18rem";
+         </div>
 
-  card.innerHTML = `
-    <img src="${product.image}" class="card-img-top" alt="${product.name}">
-    <div class="card-body">
-      <p class="card-text fw-medium mb-2">${product.name}</p>
-      <p class="fw-bold mb-3">${product.price}</p>
-      <div class="d-flex justify-content-between align-items-center">
-        <span class="text-muted" style="font-size: 13px;">${product.label}</span>
-        <div class="icon-box">
-          <i class="bi bi-cart-dash-fill fs-5"></i>
-        </div>
       </div>
-    </div>
-  `;
 
-  productContainer.appendChild(card);
+   </div>
+    `;
+  })
+  productGrid.innerHTML=cart;
+}
+showproducts(products);
+
+//Filter products Pro
+const search=document.getElementById("search");
+search.addEventListener("input",(e)=>{
+  e.preventDefault();
+  const filter=products.filter((item)=>
+    item.name.toLowerCase().includes(search.value.toLowerCase())
+  )
+  showproducts(filter);
+})
+
+
+
+
+const cartIcon = document.querySelector(".cart-icons");
+
+productGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".orderBtn");
+
+    if(!btn) return;
+    btn.classList.remove("animation-cart");
+    void btn.offsetWidth;
+
+    cartIcon.classList.remove("animation-cart");
+    void cartIcon.offsetWidth;
+    cartIcon.classList.add("animation-cart");
 });
+
+
+
+
+//show cart overlay pro
+const cartshop=document.getElementById("cartIcon");
+const cartSidebar=document.getElementById("cartSidebar");
+const overla = document.getElementById("overlay");
+cartshop.addEventListener("click",()=>{
+  cartSidebar.classList.toggle("open");
+})
+const overlay = document.getElementById("overlay");
+const closeCart = document.getElementById("closeCart");
+closeCart.addEventListener("click", () => {
+  cartSidebar.classList.remove("open");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+let carts = JSON.parse(localStorage.getItem("carts")) || [];
+
+
+
+
+const cartItems = document.getElementById("cartItems");
+localStorage.setItem("carts", JSON.stringify(carts));
+
+const showcarts = (cartsarrey) => {
+  let cartlist = "";
+  cartsarrey.forEach((value) => {
+    cartlist += `
+        <div class="cart-item">
+                <img src="${value.image}" alt="${
+      value.name
+    }" class="cart-item-image">
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${value.name}</div>
+                    
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" >
+                          <i class="fas fa-minus"></i>
+                      </button>
+                      <span class="quantity"></span>
+                     
+                      <button class="remove-btn" onclick="removeCart(${value.id})">
+                          <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                </div>
+                <div class="cart-item-total">
+                    $${(value.price * value.quantity).toFixed(2)}
+                </div>
+            </div>
+        
+    `;
+  });
+  cartItems.innerHTML = cartlist;
+};
+showcarts(carts);
+
+localStorage.setItem("carts", JSON.stringify(carts));
+window.addtocart = (id) => {
+  const product = products.find((value) => value.id == id);
+  const checkifAlreadyExist = carts.find((value) => value.id == id);
+  if (checkifAlreadyExist == undefined) {
+    carts.push({ ...product, quantity: 1 });
+    localStorage.setItem("carts", JSON.stringify(carts));
+  } else {
+    const cartAfterUpdateQTY = carts.map((value) =>
+      value.id == id ? { ...value, quantity: value.quantity + 1 } : value
+    );
+    carts = cartAfterUpdateQTY;
+    localStorage.setItem("carts", JSON.stringify(carts));
+  }
+  showcarts(carts);
+};
+
+window.removeCart = (id) => {
+
+  carts = carts.filter(
+    item => item.id !== id
+  );
+
+  localStorage.setItem(
+    "carts",
+    JSON.stringify(carts)
+  );
+
+  showcarts(carts);
+
+};
